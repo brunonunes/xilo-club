@@ -954,14 +954,15 @@ xylo-keys:not([readonly]) .xylo-key:active {
 
 /* Quiet, large type keeps the current sung line readable for children. */
 .lyrics {
-  margin: 22px auto 2px;
+  position: relative;
+  margin: 28px auto 2px;
   max-width: 32ch;
   min-height: 2.8em;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.1em 0.28em;
+  gap: 28px 0.28em;
   text-align: center;
   text-wrap: balance;
   font-size: clamp(20px, 2.2vw, 28px);
@@ -999,5 +1000,20 @@ xylo-keys:not([readonly]) .xylo-key:active {
   pointer-events: none;
 }
 .countdown[hidden] {
+  display: none;
+}
+
+.lyric-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  pointer-events: none;
+  will-change: transform;
+}
+.lyric-ball[hidden] {
   display: none;
 }

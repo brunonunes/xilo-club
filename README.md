@@ -5,7 +5,7 @@
 [![CI](https://github.com/brunonunes/xilo-club/actions/workflows/ci.yml/badge.svg)](https://github.com/brunonunes/xilo-club/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Guia para tocar cantigas em um xilofone físico de oito teclas. Siga as notas por cor e número, ajuste a velocidade e acompanhe o som-guia sintetizado no navegador. A letra aparece uma linha por vez, com destaque da palavra cantada. A preferência de som-guia é lembrada ao reabrir.
+Guia para tocar cantigas em um xilofone físico de oito teclas. Siga as notas por cor e número, ajuste a velocidade e acompanhe o som-guia sintetizado no navegador. A letra aparece uma linha por vez, com destaque da palavra cantada e uma bolinha que salta no ritmo das palavras. A preferência de som-guia é lembrada ao reabrir.
 
 JavaScript nativo, Web Components e nenhum serviço externo ou dependência de execução. A interface está em português. Não exige conta, chave de API, banco de dados ou variáveis de ambiente.
 
