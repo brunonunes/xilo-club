@@ -1,5 +1,7 @@
 # Xilo Club
 
+[Abrir o aplicativo](https://brunonunes.github.io/xilo-club/)
+
 [![CI](https://github.com/brunonunes/xilo-club/actions/workflows/ci.yml/badge.svg)](https://github.com/brunonunes/xilo-club/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -40,6 +42,10 @@ npm run test:e2e
 ```
 
 ## Publicação
+
+O site é publicado automaticamente no [GitHub Pages](https://brunonunes.github.io/xilo-club/) após cada push na branch `main`, quando lint, formatação, testes, validação MusicXML e build passam. Pull requests executam as verificações sem publicar. O mesmo workflow de CI envia `dist/` e publica pelo ambiente `github-pages`, usando as ações oficiais do GitHub, sem tokens personalizados.
+
+Para hospedar em outro serviço:
 
 ```sh
 npm ci
