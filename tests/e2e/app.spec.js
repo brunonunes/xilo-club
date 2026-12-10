@@ -125,3 +125,89 @@ test('playback reaches completion and can start again', async ({ page }) => {
     page.getByRole('button', { name: 'Pausar', exact: true }),
   ).toBeVisible();
 });
+
+test('MusicXML karaoke follows audio, tempo, pause and reset', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('ciranda');
+  await page.locator('song-card button').click();
+  await expect(page.locator('#lyrics')).toHaveText(
+    'Ciranda cirandinha vamos todos cirandar',
+  );
+  await expect(page.locator('#lyrics .active')).toHaveCount(0);
+  await page.getByLabel('Velocidade', { exact: true }).selectOption('0.6');
+  await page.getByRole('button', { name: 'Vamos tocar', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Pausar', exact: true }),
+  ).toBeVisible();
+  await page.locator('#guide-audio').evaluate((audio) => {
+    audio.currentTime = 3.1;
+  });
+  await expect(page.locator('#lyrics .active')).toHaveText('Ciranda');
+  await page.locator('#guide-audio').evaluate((audio) => {
+    audio.currentTime = 3 + (3 * 60) / 84 / 0.6 + 0.05;
+  });
+  await expect(page.locator('#lyrics .active')).toHaveText('cirandinha');
+  await page.getByRole('button', { name: 'Pausar', exact: true }).click();
+  await expect(page.locator('#guide-audio')).toHaveJSProperty('paused', true);
+  await expect(page.locator('#lyrics .active')).toHaveText('cirandinha');
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  // Beat 16 begins the second written line, after the rest in the score.
+  await page.locator('#guide-audio').evaluate((audio) => {
+    audio.currentTime = 3 + (16 * 60) / 84 / 0.6 + 0.05;
+  });
+  await expect(page.locator('#lyrics')).toHaveText(
+    'Vamos dar a meia volta volta e meia vamos dar',
+  );
+  await expect(page.locator('#lyrics .active')).toHaveText('Vamos');
+  await page.getByRole('button', { name: 'Recomeçar', exact: true }).click();
+  await expect(page.locator('#lyrics .active')).toHaveCount(0);
+  await expect(page.locator('#lyrics')).toHaveText(
+    'Ciranda cirandinha vamos todos cirandar',
+  );
+});
+
+test('guide preference survives reload and reopening, in both directions', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#sound').click();
+  await page.reload();
+  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#guide-audio')).toHaveJSProperty('muted', true);
+  const reopened = await page.context().newPage();
+  await page.close();
+  await reopened.goto('/');
+  await expect(reopened.locator('#sound')).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+  await reopened.locator('#sound').click();
+  await reopened.reload();
+  await expect(reopened.locator('#sound')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(reopened.locator('#guide-audio')).toHaveJSProperty(
+    'muted',
+    false,
+  );
+});
+
+test('blocked storage does not prevent MusicXML catalog loading', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Blocked', 'SecurityError');
+      },
+    });
+  });
+  await page.goto('/');
+  await expect(page.locator('#song-title')).toHaveText('Feliz Aniversário');
+  await page.locator('#sound').click();
+  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'false');
+});

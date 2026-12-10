@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SONGS } from '../src/data/songs.js';
+import { SONGS } from './catalog.mjs';
 import {
   filterSongs,
   loadLibrary,

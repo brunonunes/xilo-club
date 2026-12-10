@@ -3,7 +3,7 @@
 [![CI](https://github.com/brunonunes/xilo-club/actions/workflows/ci.yml/badge.svg)](https://github.com/brunonunes/xilo-club/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Guia para tocar cantigas em um xilofone físico de oito teclas. Siga as notas por cor e número, ajuste a velocidade e acompanhe o som-guia sintetizado no navegador.
+Guia para tocar cantigas em um xilofone físico de oito teclas. Siga as notas por cor e número, ajuste a velocidade e acompanhe o som-guia sintetizado no navegador. A letra aparece uma linha por vez, com destaque da palavra cantada. A preferência de som-guia é lembrada ao reabrir.
 
 JavaScript nativo, Web Components e nenhum serviço externo ou dependência de execução. A interface está em português. Não exige conta, chave de API, banco de dados ou variáveis de ambiente.
 
@@ -22,14 +22,15 @@ Abra [127.0.0.1:4173](http://127.0.0.1:4173). Escolha uma cantiga, prepare o xil
 
 ## Comandos
 
-| Comando            | Finalidade                                         |
-| ------------------ | -------------------------------------------------- |
-| `npm run dev`      | Desenvolvimento com atualização automática         |
-| `npm run check`    | Lint, formatação, testes unitários e build         |
-| `npm run test:e2e` | Testes da aplicação compilada em desktop e celular |
-| `npm run build`    | Gera o site estático em `dist/`                    |
-| `npm run preview`  | Serve o build localmente                           |
-| `npm run format`   | Formata o projeto                                  |
+| Comando                  | Finalidade                                            |
+| ------------------------ | ----------------------------------------------------- |
+| `npm run dev`            | Desenvolvimento com atualização automática            |
+| `npm run check`          | Lint, formatação, testes unitários e build            |
+| `npm run test:e2e`       | Testes da aplicação compilada em desktop e celular    |
+| `npm run check:musicxml` | Valida o schema oficial MusicXML 4.0 (curl e xmllint) |
+| `npm run build`          | Gera o site estático em `dist/`                       |
+| `npm run preview`        | Serve o build localmente                              |
+| `npm run format`         | Formata o projeto                                     |
 
 Antes do primeiro teste de interface, instale o navegador de teste:
 
@@ -52,13 +53,15 @@ Publique o conteúdo de `dist/` em qualquer hospedagem estática. Os caminhos re
 ```text
 src/
   domain/          # Regras de músicas, teclas e linha do tempo; sem DOM
-  data/            # Repertório incluído no projeto
+  data/            # Catálogo visual e partituras MusicXML em scores/
   features/
     library/       # Busca e leitura compatível da biblioteca local
     player/        # Estado de reprodução e conexão com a interface
     help/          # Ajuda sobre o instrumento
+    lyrics/        # Karaokê por palavra, sincronizado com o áudio
+    preferences/   # Preferência de som-guia em localStorage
   components/      # Web Components reutilizáveis
-  infrastructure/  # Síntese WAV e integração com HTMLAudioElement
+  infrastructure/  # Leitura de MusicXML, síntese WAV e áudio nativo
   shared/          # HTML seguro, diálogos e notificações
   main.js          # Inicialização e composição dos módulos
   styles.css       # Estilos e regras responsivas
@@ -66,15 +69,21 @@ public/            # Arquivos copiados sem transformação
 tests/            # Testes unitários e de interface
 ```
 
-Para adicionar uma música, altere `src/data/songs.js`. Para uma nova funcionalidade, crie um módulo em `src/features/`, mantenha as regras independentes do DOM e conecte-o em `src/main.js`. Veja [arquitetura](docs/architecture.md) e [como contribuir](CONTRIBUTING.md).
+Para adicionar uma música, crie uma partitura em `src/data/scores/` e registre seus metadados visuais em `src/data/songs.js`. Para uma nova funcionalidade, crie um módulo em `src/features/`, mantenha as regras independentes do DOM e conecte-o em `src/main.js`. Veja [arquitetura](docs/architecture.md) e [como contribuir](CONTRIBUTING.md).
 
 ## Repertório e dados locais
 
-Cada evento é `[tecla, duraçãoEmTempos]`. As teclas de 1 a 8 correspondem a Dó, Ré, Mi, Fá, Sol, Lá, Si e Dó agudo; 0 representa uma pausa. Cada faixa define seu andamento em BPM. Confira a afinação e a ordem das teclas do seu instrumento antes de tocar.
+O repertório usa arquivos **MusicXML 4.0 `score-partwise`** em `src/data/scores/`. Cada arquivo é a fonte única para título, autoria, andamento, notas e letras. `src/data/songs.js` contém apenas identificadores e metadados de apresentação. Os arquivos podem ser abertos em editores compatíveis com MusicXML.
+
+O leitor suporta uma parte monofônica de Dó4 a Dó5, pausas, durações em `divisions`, ligaduras, andamento constante e a primeira estrofe. Escreva repetições por extenso; acordes, transposição e múltiplas partes não são suportados. Confira a afinação e a ordem das teclas do instrumento.
+
+As letras usam os elementos padrão `<lyric>`, `<syllabic>`, `<text>`, `<elision>`, `<extend>` e `<end-line>`. O aplicativo agrupa as sílabas em palavras e calcula o destaque pelo relógio do áudio, considerando a velocidade. Não há letras ou tempos de karaokê duplicados em outro formato. Veja [o formato e os créditos do repertório](docs/repertoire.md).
 
 O catálogo contém cantigas tradicionais adaptadas para oito teclas. **Aquarela do Brasil**, **Asa Branca** e **Xote das Meninas** são referências por título e autoria, sem notas ou áudio.
 
-Bibliotecas salvas por versões anteriores continuam sendo lidas de `localStorage` pela chave `xilo-club-songs-v1`. Registros inválidos são ignorados sem apagar os dados. Esta versão não oferece controles de edição ou importação. O aplicativo não envia a biblioteca para servidores nem inclui telemetria.
+A letra brasileira de **Parabéns a você**, de Bertha Celeste Homem de Mello, não integra a licença do projeto; **Feliz Aniversário** permanece instrumental. As outras 12 cantigas tocáveis incluem versões tradicionais de letras com sincronização.
+
+Bibliotecas salvas por versões anteriores continuam sendo lidas de `localStorage` pela chave `xilo-club-songs-v1`. Registros inválidos são ignorados sem apagar os dados. Esta versão não oferece controles de edição ou importação. A preferência de som-guia fica separada, na chave `xilo-club-preferences-v1`. Se o armazenamento estiver bloqueado, o aplicativo continua funcionando, mas a preferência não persiste. O aplicativo não envia a biblioteca nem as preferências para servidores e não inclui telemetria.
 
 ## Licença e créditos
 

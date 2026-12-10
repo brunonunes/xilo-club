@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderWav } from '../src/infrastructure/audio.js';
 import { timelineFor, LEAD_IN } from '../src/domain/timeline.js';
-import { SONGS } from '../src/data/songs.js';
+import { SONGS } from './catalog.mjs';
 import { validateSong } from '../src/domain/song.js';
 
 test('rhythm, rests and playback speed share one timeline', () => {

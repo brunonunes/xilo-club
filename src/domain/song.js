@@ -1,3 +1,5 @@
+import { validateLyrics } from './lyrics.js';
+
 export const duration = (song) =>
   (song.notes.reduce((sum, n) => sum + n[1], 0) * 60) / song.bpm;
 export const formatTime = (seconds) =>
@@ -20,7 +22,8 @@ export function validateSong(s) {
         !Number.isInteger(n[0]) ||
         n[0] < 0 ||
         n[0] > 8 ||
-        ![0.25, 0.5, 1, 1.5, 2, 3, 4].includes(n[1]),
+        !Number.isFinite(n[1]) ||
+        n[1] <= 0,
     )
   )
     throw Error(
@@ -40,5 +43,9 @@ export function validateSong(s) {
     level: s.notes.length ? 'Minha sequência' : 'Na sua lista',
     description: 'Uma música do seu repertório.',
     notes: s.notes.map((n) => [...n]),
+    lyrics: validateLyrics(
+      s.lyrics,
+      s.notes.reduce((sum, note) => sum + note[1], 0),
+    ),
   };
 }

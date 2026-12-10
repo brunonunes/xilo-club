@@ -66,6 +66,7 @@ export class Player extends EventTarget {
   toggleGuide() {
     this.guide = !this.guide;
     this.audio.muted = !this.guide;
+    this.notify('guidechange');
     this.notify();
   }
 

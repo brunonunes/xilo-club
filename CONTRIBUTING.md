@@ -16,6 +16,7 @@ Antes de enviar:
 ```sh
 npm run format
 npm run check
+npm run check:musicxml
 npx playwright install chromium
 npm run test:e2e
 ```
@@ -30,7 +31,9 @@ Dados externos passam por validação. Use `textContent` para texto dinâmico ou
 
 ## Cantigas
 
-Adicione a entrada em `src/data/songs.js`. Use um `id` único e estável, indique título, autoria, categoria, andamento e descrição. `emoji` aceita `cake`, `sun`, `bird`, `flower` ou `balloon`. Cada evento é `[tecla, tempos]`; teclas válidas são 0–8 e durações válidas são 0,25, 0,5, 1, 1,5, 2, 3 e 4 tempos.
+Crie a partitura MusicXML 4.0 em `src/data/scores/` e registre `id`, `score`, categoria, ícone e descrição em `src/data/songs.js`. Título, autoria, notas, andamento e letras pertencem à partitura, sem cópia em JavaScript. Use uma parte monofônica de Dó4 a Dó5, andamento constante em `sound/@tempo` e repetições por extenso. Consulte o [formato do repertório](docs/repertoire.md).
+
+Inclua as sílabas em `<lyric number="1">`, use `syllabic` para reconstruir palavras, `extend` para sustentação e `end-line` para as frases do karaokê. Não coloque letras em notas de pausa. Valide com `npm run check:musicxml` (curl e xmllint; no Ubuntu, pacote `libxml2-utils`).
 
 Informe no pull request a fonte, a licença ou a justificativa de domínio público e quaisquer adaptações de oitava. Verifique a sequência em um instrumento de oito teclas. Mantenha obras sem autorização apenas como referências de metadados, sem notas, letras ou áudio.
 

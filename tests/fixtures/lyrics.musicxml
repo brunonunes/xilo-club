@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<score-partwise version="4.0">
+  <work><work-title>Exemplo de letra</work-title></work>
+  <part-list><score-part id="P1"><part-name>Xilofone</part-name></score-part></part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes><divisions>4</divisions></attributes>
+      <direction><direction-type><words>Moderato</words></direction-type><sound tempo="120"/></direction>
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><lyric number="1"><syllabic>begin</syllabic><text>Bo</text></lyric></note>
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><lyric number="1"><extend type="stop"/></lyric></note>
+      <note><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>quarter</type><lyric number="1"><syllabic>end</syllabic><text>la</text><end-line/></lyric></note>
+      <note><rest/><duration>4</duration><type>quarter</type></note>
+      <note><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>quarter</type><lyric number="1"><syllabic>single</syllabic><text>lá</text><extend type="start"/></lyric></note>
+    </measure>
+    <measure number="2" implicit="yes">
+      <note><pitch><step>F</step><octave>4</octave></pitch><duration>4</duration><type>quarter</type><lyric number="1"><extend type="stop"/><end-line/></lyric></note>
+    </measure>
+  </part>
+</score-partwise>

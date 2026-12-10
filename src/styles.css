@@ -1380,3 +1380,39 @@ dialog::backdrop {
     display: none;
   }
 }
+
+/* Quiet, large type keeps the current sung line readable for children. */
+.lyrics {
+  margin: 22px auto 2px;
+  max-width: 32ch;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.1em 0.28em;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  color: #92929a;
+}
+.lyrics[hidden] {
+  display: none;
+}
+.lyrics span {
+  transition: color 120ms ease;
+}
+.lyrics .active {
+  color: var(--blue);
+}
+.lyrics .sung {
+  color: #1d1d1f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lyrics span {
+    transition: none;
+  }
+}

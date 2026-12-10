@@ -1,0 +1,98 @@
+{
+  "birthday": {
+    "bpm": 88,
+    "notes": 25,
+    "beats": 25.0,
+    "digest": "2d540c61db8c1bf940f99f0cf8fbc73915309e11f929dfc7eeb0c20ba2b1a2d7"
+  },
+  "aquarela": {
+    "bpm": 90,
+    "notes": 0,
+    "beats": 0,
+    "digest": "65f15af54c27c6a38d607e683fe560d854788aa85abea1846f6e4d4e807aae83"
+  },
+  "asa-branca": {
+    "bpm": 92,
+    "notes": 0,
+    "beats": 0,
+    "digest": "6de0926c91b168542eee9b051832bc9824c343c2a783c36ee231afdf935dc21f"
+  },
+  "xote": {
+    "bpm": 96,
+    "notes": 0,
+    "beats": 0,
+    "digest": "163c5cc7c7e181b82e21cd36435de0ea8930afedde9130fc8665fe96dffee2e7"
+  },
+  "ciranda": {
+    "bpm": 84,
+    "notes": 31,
+    "beats": 31,
+    "digest": "ed79712c8fc8711eb10abeeb8c7609fe35ff0435741224b4f8b7680b0ff3e320"
+  },
+  "balao": {
+    "bpm": 80,
+    "notes": 24,
+    "beats": 32,
+    "digest": "857b66d777a81b0fbc6fb8497cc5fbe23b4b6c0d63bcff415cf52e549cd8f4b5"
+  },
+  "borboletinha": {
+    "bpm": 82,
+    "notes": 42,
+    "beats": 29.5,
+    "digest": "6d0455a4572e70cf48a964c6fbc78db77d8fabe42afdf60aa55a320e1d7f1427"
+  },
+  "sapo-nao-lava-o-pe": {
+    "bpm": 88,
+    "notes": 33,
+    "beats": 21.0,
+    "digest": "5357946eb048f493892d7b7e159dc315aebdf93aa7fa1caca52fb94b44e98256"
+  },
+  "alecrim-dourado": {
+    "bpm": 78,
+    "notes": 37,
+    "beats": 25.5,
+    "digest": "0371b462d2171fd96d7c259acc869bb563b416e85abd8e48814b74d6c2a043f9"
+  },
+  "marcha-soldado": {
+    "bpm": 88,
+    "notes": 25,
+    "beats": 20.0,
+    "digest": "39dba6a067bb9107760fb9592983b792a23ca2d57dc8dbd0a9ce881ee2a0ea0b"
+  },
+  "atirei-o-pau-no-gato": {
+    "bpm": 92,
+    "notes": 41,
+    "beats": 25.0,
+    "digest": "ba9b04c2c37ff2ac692e84993f61130b442a56373cb8631597caade1a09e3d15"
+  },
+  "pirulito": {
+    "bpm": 88,
+    "notes": 32,
+    "beats": 21.5,
+    "digest": "efe48782f35a387f9e35ecf4b719bc3adf5a8a05892ec1ecb668720aae16bb1c"
+  },
+  "peixe-vivo": {
+    "bpm": 84,
+    "notes": 80,
+    "beats": 52.5,
+    "digest": "52f7d740ca60e350c624709f7f3316392fb9d14a19c82981ab69a91b34fe9e0a"
+  },
+  "nana-nenem": {
+    "bpm": 70,
+    "notes": 22,
+    "beats": 17.0,
+    "digest": "dcadecc52489a425eed7e9de010d3a0bbfeffb41d4b566187f870cc99d35a7bd"
+  },
+  "brilha-estrelinha": {
+    "bpm": 82,
+    "notes": 42,
+    "beats": 48,
+    "digest": "36f8d37755c91b27efb701f08445cdcdadd94d760217cbe09f28f886913d129f"
+  },
+  "frei-joao": {
+    "bpm": 90,
+    "notes": 32,
+    "beats": 32.0,
+    "digest": "3bfebaea6304bf96e796efd18f65844729c8b444e4c9abf0378b90e31b8dfdc1"
+  }
+}
