@@ -10,6 +10,12 @@
       <software>Xilo Club</software>
     </encoding>
     <source>Repertório tradicional; adaptação para oito teclas do Xilo Club.</source>
+    <miscellaneous>
+      <miscellaneous-field name="xilo-club:tag">Cantiga infantil</miscellaneous-field>
+      <miscellaneous-field name="xilo-club:icon">sun</miscellaneous-field>
+      <miscellaneous-field name="xilo-club:description">A nota do sino foi ajustada uma oitava para caber nas oito teclas.</miscellaneous-field>
+      <miscellaneous-field name="xilo-club:order">15</miscellaneous-field>
+    </miscellaneous>
   </identification>
   <part-list>
     <score-part id="P1">

@@ -31,11 +31,11 @@ Dados externos passam por validação. Use `textContent` para texto dinâmico ou
 
 ## Cantigas
 
-Crie a partitura MusicXML 4.0 em `src/data/scores/` e registre `id`, `score`, categoria, ícone e descrição em `src/data/songs.js`. Título, autoria, notas, andamento e letras pertencem à partitura, sem cópia em JavaScript. Use uma parte monofônica de Dó4 a Dó5, andamento constante em `sound/@tempo` e repetições por extenso. Consulte o [formato do repertório](docs/repertoire.md).
+Adicione um arquivo `.musicxml` em `src/data/scores/`. Isso é suficiente para a música aparecer no próximo build, sem editar JavaScript ou listas de catálogo. O nome do arquivo é o identificador estável. Título, autoria, notas, andamento, letras e metadados visuais opcionais pertencem à partitura. Use uma parte monofônica de Dó4 a Dó5, andamento constante em `sound/@tempo` e repetições por extenso. Consulte o [formato do repertório](docs/repertoire.md).
 
 Inclua as sílabas em `<lyric number="1">`, use `syllabic` para reconstruir palavras, `extend` para sustentação e `end-line` para as frases do karaokê. Não coloque letras em notas de pausa. Valide com `npm run check:musicxml` (curl e xmllint; no Ubuntu, pacote `libxml2-utils`).
 
-Informe no pull request a fonte, a licença ou a justificativa de domínio público e quaisquer adaptações de oitava. Verifique a sequência em um instrumento de oito teclas. Mantenha obras sem autorização apenas como referências de metadados, sem notas, letras ou áudio.
+Informe no pull request a fonte, a licença ou a justificativa de domínio público e quaisquer adaptações de oitava. Verifique a sequência em um instrumento de oito teclas. Não adicione obras sem autorização ou entradas sem uma sequência tocável ao diretório do repertório.
 
 ## Pull requests
 

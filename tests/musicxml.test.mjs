@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { DOMParser } from '@xmldom/xmldom';
 import { SONGS } from './catalog.mjs';
-import { parseMusicXML } from '../src/infrastructure/musicxml.js';
+import { parseMusicXML, loadCatalog } from '../src/infrastructure/musicxml.js';
 import { lyricState } from '../src/domain/lyrics.js';
 import { validateSong } from '../src/domain/song.js';
 
@@ -93,4 +93,68 @@ test('MusicXML supports fractional rhythms, and saved lyric timing is validated'
       validateSong({ title: 'Test', bpm: 90, notes: [[1, 1]], lyrics }),
     );
   }
+});
+
+test('adding and removing a MusicXML entry needs no catalog registration', () => {
+  const song = loadCatalog(
+    { '/scores/new-song.musicxml': fixture },
+    DOMParser,
+  )[0];
+  assert.equal(song.id, 'new-song');
+  assert.equal(song.title, 'Exemplo de letra');
+  assert.equal(song.tag, 'Cantigas');
+  assert.equal(song.emoji, 'flower');
+  assert.equal(song.description, 'Siga as cores e toque no seu xilofone.');
+  assert.deepEqual(loadCatalog({}, DOMParser), []);
+  assert.equal(
+    loadCatalog(
+      {
+        '/scores/new-song.musicxml': fixture,
+        '/scores/another.musicxml': fixture,
+      },
+      DOMParser,
+    ).length,
+    2,
+  );
+});
+
+test('MusicXML presentation fields are optional and ordering is deterministic', () => {
+  const customized = fixture.replace(
+    '<part-list>',
+    '<identification><miscellaneous><miscellaneous-field name="xilo-club:tag">Teste</miscellaneous-field><miscellaneous-field name="xilo-club:icon">sun</miscellaneous-field><miscellaneous-field name="xilo-club:order">1</miscellaneous-field><miscellaneous-field name="xilo-club:description">Minha descrição</miscellaneous-field></miscellaneous></identification><part-list>',
+  );
+  const songs = loadCatalog(
+    {
+      'z.musicxml': fixture,
+      'first.musicxml': customized,
+      'a.musicxml': fixture.replace('Exemplo de letra', 'Outra canção'),
+    },
+    DOMParser,
+  );
+  assert.equal(songs[0].id, 'first');
+  assert.equal(songs[0].tag, 'Teste');
+  assert.equal(songs[0].emoji, 'sun');
+  assert.equal(songs[0].description, 'Minha descrição');
+  assert.equal(songs[1].title, 'Exemplo de letra');
+  assert.throws(
+    () =>
+      loadCatalog(
+        { '/one/same.musicxml': fixture, '/two/same.musicxml': fixture },
+        DOMParser,
+      ),
+    /duplicados/,
+  );
+});
+
+test('catalog rejects empty and rest-only scores', () => {
+  const empty = fixture.replace(/<note>[\s\S]*?<\/note>/g, '');
+  const rests = empty.replace(
+    '<direction>',
+    '<note><rest/><duration>4</duration><type>quarter</type></note><direction>',
+  );
+  for (const source of [empty, rests])
+    assert.throws(
+      () => loadCatalog({ 'empty.musicxml': source }, DOMParser),
+      /sem notas/,
+    );
 });

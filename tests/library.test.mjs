@@ -55,9 +55,7 @@ test('search matches titles, artists and tags without case sensitivity', () => {
   assert.ok(
     filterSongs(SONGS, '  FELIZ  ').some((song) => song.id === 'birthday'),
   );
-  assert.ok(
-    filterSongs(SONGS, 'barroso').some((song) => song.id === 'aquarela'),
-  );
+  assert.ok(filterSongs(SONGS, 'tradicional').length > 0);
   assert.ok(filterSongs(SONGS, 'ninar').length > 0);
   assert.equal(filterSongs(SONGS, 'not-a-song').length, 0);
 });
@@ -78,4 +76,12 @@ test('song boundaries reject invalid notes, tempo and oversized imports', () => 
   assert.equal(song.emoji, 'flower');
   song.notes[0][0] = 8;
   assert.equal(source.notes[0][0], 1);
+});
+
+test('legacy empty entries cannot reintroduce unavailable songs or replace playable scores', () => {
+  const saved = [
+    { ...custom, id: 'unavailable', notes: [] },
+    { ...custom, id: SONGS[0].id, notes: [[0, 1]] },
+  ];
+  assert.deepEqual(loadLibrary(SONGS, storage(JSON.stringify(saved))), SONGS);
 });

@@ -10,6 +10,12 @@
       <software>Xilo Club</software>
     </encoding>
     <source>Repertório tradicional; adaptação para oito teclas do Xilo Club.</source>
+    <miscellaneous>
+      <miscellaneous-field name="xilo-club:tag">Ciranda</miscellaneous-field>
+      <miscellaneous-field name="xilo-club:icon">flower</miscellaneous-field>
+      <miscellaneous-field name="xilo-club:description">Uma roda de cores para acompanhar.</miscellaneous-field>
+      <miscellaneous-field name="xilo-club:order">4</miscellaneous-field>
+    </miscellaneous>
   </identification>
   <part-list>
     <score-part id="P1">

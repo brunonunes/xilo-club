@@ -11,7 +11,7 @@ export function loadLibrary(catalog, storage) {
       for (const item of saved) {
         try {
           const song = validateSong(item);
-          songs.set(song.id, song);
+          if (song.notes.some(([key]) => key)) songs.set(song.id, song);
         } catch {
           // One invalid record must not prevent loading the remaining songs.
         }

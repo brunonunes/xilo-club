@@ -5,8 +5,8 @@ O Xilo Club é uma aplicação estática organizada em módulos ES. Vite cuida d
 ## Responsabilidades e dependências
 
 - `domain/` contém funções puras sobre músicas e tempo, sem importar DOM, áudio ou módulos de interface. O lint impede dependências do domínio e do controlador de reprodução em componentes, infraestrutura e utilitários de interface.
-- `data/songs.js` declara somente o catálogo visual; `data/scores/*.musicxml` é a fonte única das partituras e letras. O build incorpora o XML como texto e `infrastructure/musicxml.js` usa DOMParser nativo para ler o perfil suportado. Adicionar uma música não exige alterar o player.
-- `features/library/` valida dados persistidos, combina a biblioteca com o catálogo e implementa a busca. A leitura recebe o storage como dependência, permitindo testar erros sem navegador.
+- `data/scores/*.musicxml` é a fonte única de repertório, partituras, letras e metadados visuais opcionais. `import.meta.glob` descobre todos os arquivos durante o build; o leitor usa DOMParser nativo e deriva os identificadores dos nomes de arquivo. Não existe uma lista de registro em código. Ordem explícita é opcional; por padrão, os títulos são ordenados em português.
+- `features/library/` valida dados persistidos, ignora entradas sem notas tocáveis, combina a biblioteca com o catálogo e implementa a busca. A leitura recebe o storage como dependência, permitindo testar erros sem navegador.
 - `features/player/player.js` controla reprodução, pausa, velocidade, contagem e conclusão. Recebe áudio e agendador como dependências; publica eventos nativos `change`, `reset`, `frame`, `strike` e `error`.
 - `features/player/player-view.js` traduz os eventos em DOM e os controles em comandos. Não sintetiza áudio nem calcula a linha do tempo.
 - `infrastructure/audio.js` sintetiza PCM WAV e encapsula `HTMLAudioElement`. Seu relógio é a referência para o guia visual e a melodia, evitando dois relógios divergentes. A síntese é feita sob demanda e os object URLs são liberados ao substituir ou descartar o áudio.

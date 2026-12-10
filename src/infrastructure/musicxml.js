@@ -126,20 +126,55 @@ export function parseMusicXML(source, Parser = globalThis.DOMParser) {
     descendants(root, 'creator').find(
       (creator) => creator.getAttribute('type') === 'composer',
     )?.textContent || 'Melodia tradicional';
-  const song = validateSong({ title, artist, bpm: tempos[0], notes, lyrics });
+  const fields = new Map(
+    descendants(root, 'miscellaneous-field').map((field) => [
+      field.getAttribute('name'),
+      field.textContent.trim(),
+    ]),
+  );
+  const order = Number(fields.get('xilo-club:order') ?? Infinity);
+  const song = validateSong({
+    title,
+    artist,
+    bpm: tempos[0],
+    notes,
+    lyrics,
+    tag: fields.get('xilo-club:tag') || 'Cantigas',
+    emoji: fields.get('xilo-club:icon'),
+  });
   return {
     title: song.title,
     artist: song.artist,
     bpm: song.bpm,
     notes: song.notes,
     lyrics: song.lyrics,
+    tag: song.tag,
+    emoji: song.emoji,
+    description:
+      fields.get('xilo-club:description')?.slice(0, 240) ||
+      'Siga as cores e toque no seu xilofone.',
+    order: Number.isFinite(order) ? order : Infinity,
   };
 }
 
-export function loadCatalog(catalog, sources, Parser = globalThis.DOMParser) {
-  return catalog.map((item) => {
-    const source = sources[`./data/scores/${item.score}`];
-    if (!source) fail(`partitura ausente: ${item.score}`);
-    return { ...item, ...parseMusicXML(source, Parser) };
+/** Every MusicXML file in the discovered directory is a catalog entry. */
+export function loadCatalog(sources, Parser = globalThis.DOMParser) {
+  const songs = Object.entries(sources).map(([path, source]) => {
+    const id = path
+      .split('/')
+      .at(-1)
+      .replace(/\.musicxml$/, '');
+    const song = parseMusicXML(source, Parser);
+    if (!id || !song.notes.some(([key]) => key))
+      fail(`partitura sem notas para tocar: ${path}`);
+    return { id, ...song };
   });
+  if (new Set(songs.map((song) => song.id)).size !== songs.length)
+    fail('nomes de arquivo duplicados.');
+  return songs.sort(
+    (a, b) =>
+      a.order - b.order ||
+      a.title.localeCompare(b.title, 'pt-BR') ||
+      a.id.localeCompare(b.id),
+  );
 }

@@ -1,7 +1,6 @@
 import './components/xylo-keys.js';
 import './components/song-card.js';
 import './components/note-highway.js';
-import { CATALOG } from './data/songs.js';
 import { loadCatalog } from './infrastructure/musicxml.js';
 import { bindLyrics } from './features/lyrics/lyrics-view.js';
 import { bindPreferences } from './features/preferences/preferences.js';
@@ -18,7 +17,7 @@ const sources = import.meta.glob('./data/scores/*.musicxml', {
   import: 'default',
   eager: true,
 });
-const catalog = loadCatalog(CATALOG, sources);
+const catalog = loadCatalog(sources);
 const root = document;
 const audio = new XyloAudio(root.querySelector('#guide-audio'));
 const player = new Player(audio);

@@ -1,10 +1,27 @@
 # MusicXML e letras
 
-Cada entrada em `src/data/songs.js` aponta para um arquivo MusicXML 4.0. Há 13 sequências musicais e três referências sem notas: Aquarela do Brasil, Asa Branca e Xote das Meninas. As referências possuem metadados MusicXML e um compasso vazio; não simulam partituras ou letras indisponíveis.
+Para adicionar uma música, coloque um arquivo `.musicxml` em `src/data/scores/`. Nenhuma alteração em código ou arquivo de registro é necessária. O catálogo é descoberto durante o build; um push na branch `main` executa a validação e publica automaticamente no GitHub Pages.
+
+O repertório contém somente sequências tocáveis. O nome do arquivo, sem a extensão, é o identificador estável usado para compatibilidade com bibliotecas locais. Prefira nomes simples, como `minha-cantiga.musicxml`, e preserve o nome ao corrigir a mesma música.
+
+## Metadados opcionais
+
+Título, autoria, andamento, notas e letras usam os elementos MusicXML padrão. Para personalizar a apresentação, use os campos de extensão previstos pelo formato, dentro de `identification/miscellaneous`:
+
+```xml
+<miscellaneous>
+  <miscellaneous-field name="xilo-club:tag">Cantiga de roda</miscellaneous-field>
+  <miscellaneous-field name="xilo-club:icon">flower</miscellaneous-field>
+  <miscellaneous-field name="xilo-club:description">Uma cantiga para tocar devagar.</miscellaneous-field>
+  <miscellaneous-field name="xilo-club:order">10</miscellaneous-field>
+</miscellaneous>
+```
+
+Todos são opcionais. Sem eles, a categoria é **Cantigas**, o ícone é `flower` e a descrição é **Siga as cores e toque no seu xilofone.** Os ícones disponíveis são `cake`, `sun`, `bird`, `flower` e `balloon`. A ordem explícita vem primeiro; músicas sem ordem são organizadas alfabeticamente por título.
 
 ## Perfil do aplicativo
 
-Use `score-partwise`, uma parte monofônica, notas naturais de Dó4 a Dó5 e andamento constante entre 30 e 200 BPM em `sound/@tempo`. Durações são positivas e usam a unidade `divisions` da partitura. As ligaduras unem segmentos que representam uma única nota sustentada; pausas permanecem silenciosas. As notas e os andamentos das sequências anteriores foram preservados na migração.
+Use `score-partwise`, uma parte monofônica, notas naturais de Dó4 a Dó5 e andamento constante entre 30 e 200 BPM em `sound/@tempo`. Durações são positivas e usam a unidade `divisions` da partitura. As ligaduras unem segmentos que representam uma única nota sustentada; pausas permanecem silenciosas. As notas e os andamentos das sequências anteriores foram preservados na migração. Arquivos sem notas tocáveis ou contendo apenas pausas são rejeitados; o diretório não aceita referências vazias de repertório.
 
 Escreva repetições por extenso. Acordes, transposição, notas de graça, mudanças de andamento, múltiplas partes e vozes simultâneas não fazem parte deste perfil. O leitor sinaliza as estruturas não suportadas em vez de produzir uma versão musical diferente silenciosamente.
 

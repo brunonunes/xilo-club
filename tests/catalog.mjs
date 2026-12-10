@@ -1,15 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { DOMParser } from '@xmldom/xmldom';
-import { CATALOG } from '../src/data/songs.js';
 import { loadCatalog } from '../src/infrastructure/musicxml.js';
 
+const directory = new URL('../src/data/scores/', import.meta.url);
 const sources = Object.fromEntries(
-  CATALOG.map((item) => [
-    `./data/scores/${item.score}`,
-    readFileSync(
-      new URL(`../src/data/scores/${item.score}`, import.meta.url),
-      'utf8',
-    ),
-  ]),
+  readdirSync(directory)
+    .filter((name) => name.endsWith('.musicxml'))
+    .map((name) => [name, readFileSync(new URL(name, directory), 'utf8')]),
 );
-export const SONGS = loadCatalog(CATALOG, sources, DOMParser);
+export const SONGS = loadCatalog(sources, DOMParser);

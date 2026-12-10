@@ -5,24 +5,6 @@
     "beats": 25.0,
     "digest": "2d540c61db8c1bf940f99f0cf8fbc73915309e11f929dfc7eeb0c20ba2b1a2d7"
   },
-  "aquarela": {
-    "bpm": 90,
-    "notes": 0,
-    "beats": 0,
-    "digest": "65f15af54c27c6a38d607e683fe560d854788aa85abea1846f6e4d4e807aae83"
-  },
-  "asa-branca": {
-    "bpm": 92,
-    "notes": 0,
-    "beats": 0,
-    "digest": "6de0926c91b168542eee9b051832bc9824c343c2a783c36ee231afdf935dc21f"
-  },
-  "xote": {
-    "bpm": 96,
-    "notes": 0,
-    "beats": 0,
-    "digest": "163c5cc7c7e181b82e21cd36435de0ea8930afedde9130fc8665fe96dffee2e7"
-  },
   "ciranda": {
     "bpm": 84,
     "notes": 31,

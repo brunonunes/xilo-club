@@ -59,7 +59,7 @@ Publique o conteúdo de `dist/` em qualquer hospedagem estática. Os caminhos re
 ```text
 src/
   domain/          # Regras de músicas, teclas e linha do tempo; sem DOM
-  data/            # Catálogo visual e partituras MusicXML em scores/
+  data/scores/     # Um MusicXML por música; catálogo descoberto automaticamente
   features/
     library/       # Busca e leitura compatível da biblioteca local
     player/        # Estado de reprodução e conexão com a interface
@@ -75,21 +75,21 @@ public/            # Arquivos copiados sem transformação
 tests/            # Testes unitários e de interface
 ```
 
-Para adicionar uma música, crie uma partitura em `src/data/scores/` e registre seus metadados visuais em `src/data/songs.js`. Para uma nova funcionalidade, crie um módulo em `src/features/`, mantenha as regras independentes do DOM e conecte-o em `src/main.js`. Veja [arquitetura](docs/architecture.md) e [como contribuir](CONTRIBUTING.md).
+Para adicionar uma música, coloque um novo arquivo `.musicxml` em `src/data/scores/`. O catálogo descobre os arquivos automaticamente no build; não há registro em código. Ao enviar o arquivo para a branch `main`, a CI valida e publica a atualização no GitHub Pages. Para uma nova funcionalidade, crie um módulo em `src/features/`, mantenha as regras independentes do DOM e conecte-o em `src/main.js`. Veja [arquitetura](docs/architecture.md) e [como contribuir](CONTRIBUTING.md).
 
 ## Repertório e dados locais
 
-O repertório usa arquivos **MusicXML 4.0 `score-partwise`** em `src/data/scores/`. Cada arquivo é a fonte única para título, autoria, andamento, notas e letras. `src/data/songs.js` contém apenas identificadores e metadados de apresentação. Os arquivos podem ser abertos em editores compatíveis com MusicXML.
+O repertório usa arquivos **MusicXML 4.0 `score-partwise`** em `src/data/scores/`. Cada arquivo é a fonte única para título, autoria, andamento, notas e letras. O nome do arquivo define o identificador estável. Categoria, ícone, descrição e ordem são opcionais e ficam no próprio MusicXML; sem eles, o aplicativo usa valores padrão. Os arquivos podem ser abertos em editores compatíveis com MusicXML.
 
 O leitor suporta uma parte monofônica de Dó4 a Dó5, pausas, durações em `divisions`, ligaduras, andamento constante e a primeira estrofe. Escreva repetições por extenso; acordes, transposição e múltiplas partes não são suportados. Confira a afinação e a ordem das teclas do instrumento.
 
 As letras usam os elementos padrão `<lyric>`, `<syllabic>`, `<text>`, `<elision>`, `<extend>` e `<end-line>`. O aplicativo agrupa as sílabas em palavras e calcula o destaque pelo relógio do áudio, considerando a velocidade. Não há letras ou tempos de karaokê duplicados em outro formato. Veja [o formato e os créditos do repertório](docs/repertoire.md).
 
-O catálogo contém cantigas tradicionais adaptadas para oito teclas. **Aquarela do Brasil**, **Asa Branca** e **Xote das Meninas** são referências por título e autoria, sem notas ou áudio.
+O catálogo contém cantigas com sequências para oito teclas. Apenas partituras com notas tocáveis entram na biblioteca; arquivos vazios ou contendo somente pausas são rejeitados na validação.
 
-A letra brasileira de **Parabéns a você**, de Bertha Celeste Homem de Mello, não integra a licença do projeto; **Feliz Aniversário** permanece instrumental. As outras 12 cantigas tocáveis incluem versões tradicionais de letras com sincronização.
+A letra brasileira de **Parabéns a você**, de Bertha Celeste Homem de Mello, não integra a licença do projeto; **Feliz Aniversário** permanece instrumental. As letras tradicionais incluídas nas demais cantigas são sincronizadas a partir do MusicXML.
 
-Bibliotecas salvas por versões anteriores continuam sendo lidas de `localStorage` pela chave `xilo-club-songs-v1`. Registros inválidos são ignorados sem apagar os dados. Esta versão não oferece controles de edição ou importação. A preferência de som-guia fica separada, na chave `xilo-club-preferences-v1`. Se o armazenamento estiver bloqueado, o aplicativo continua funcionando, mas a preferência não persiste. O aplicativo não envia a biblioteca nem as preferências para servidores e não inclui telemetria.
+Bibliotecas salvas por versões anteriores continuam sendo lidas de `localStorage` pela chave `xilo-club-songs-v1`. Registros inválidos, vazios ou contendo apenas pausas são ignorados sem apagar os dados. Esta versão não oferece controles de edição ou importação. A preferência de som-guia fica separada, na chave `xilo-club-preferences-v1`. Se o armazenamento estiver bloqueado, o aplicativo continua funcionando, mas a preferência não persiste. O aplicativo não envia a biblioteca nem as preferências para servidores e não inclui telemetria.
 
 ## Licença e créditos
 

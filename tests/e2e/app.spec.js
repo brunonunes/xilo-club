@@ -83,16 +83,16 @@ test('saved songs remain readable and untrusted titles cannot inject markup', as
   await expect(page.locator('song-card')).toHaveCount(1);
 });
 
-test('reference-only songs show an unavailable playback state', async ({
-  page,
-}) => {
+test('the library only lists playable songs', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('searchbox').fill('Aquarela');
-  await page.locator('song-card button').click();
-  await expect(
-    page.getByRole('button', { name: 'Em breve', exact: true }),
-  ).toBeDisabled();
-  await expect(page.locator('#play-status')).toHaveText('Em preparação');
+  await expect(page.locator('song-card').first()).toBeVisible();
+  const count = await page.locator('song-card').count();
+  for (let index = 0; index < count; index++) {
+    await page.locator('song-card button').nth(index).click();
+    await expect(page.locator('#play')).toBeEnabled();
+    await expect(page.locator('#song-level')).toHaveText('Pronta para tocar');
+  }
+  await expect(page.locator('.song-card.planned')).toHaveCount(0);
 });
 
 test('playback reaches completion and can start again', async ({ page }) => {
