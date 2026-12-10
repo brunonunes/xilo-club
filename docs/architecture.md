@@ -10,7 +10,7 @@ O Xilo Club é uma aplicação estática organizada em módulos ES. Vite cuida d
 - `features/player/player.js` controla reprodução, pausa, velocidade, contagem e conclusão. Recebe áudio e agendador como dependências; publica eventos nativos `change`, `reset`, `frame`, `strike` e `error`.
 - `features/player/player-view.js` traduz os eventos em DOM e os controles em comandos. Não sintetiza áudio nem calcula a linha do tempo.
 - `infrastructure/audio.js` sintetiza PCM WAV e encapsula `HTMLAudioElement`. Seu relógio é a referência para o guia visual e a melodia, evitando dois relógios divergentes. A síntese é feita sob demanda e os object URLs são liberados ao substituir ou descartar o áudio.
-- `components/` contém elementos visuais. Importar os módulos registra os Web Components. Regras de negócio ficam fora deles.
+- `components/` contém elementos visuais. `note-highway` compõe a pista e as teclas no mesmo componente: ambas usam oito colunas iguais e a borda inferior da nota chega ao topo da tecla no instante marcado pelo áudio. O controlador envia os destaques ao componente, sem consultar suas teclas internas. Reset e troca de música limpam os destaques e seus temporizadores. Importar os módulos registra os Web Components. Regras de negócio ficam fora deles.
 - `features/lyrics/` apresenta uma linha por vez e destaca palavras a partir dos tempos em beats obtidos do MusicXML. O tempo musical é `(audio.currentTime - contagem) × bpm × velocidade / 60`; não existe um segundo relógio de karaokê.
 - `features/preferences/` restaura o som-guia antes do primeiro render e grava apenas mudanças dessa opção. O storage é injetado e falhas não interrompem o aplicativo.
 - `main.js` instancia e conecta os módulos uma única vez.
@@ -34,6 +34,6 @@ Qualquer recurso futuro de escrita deve validar entradas e preservar a compatibi
 
 ## Verificação
 
-Os testes nativos do Node cobrem áudio, regras, armazenamento e estados de reprodução, incluindo cancelamento de operações pendentes. A CI valida também todos os arquivos no XSD oficial MusicXML 4.0, e um teste de migração compara o hash das notas e do andamento com as sequências originais. Playwright verifica o build em Chromium desktop e celular: catálogo, busca, velocidade, som, reprodução, pausa, retomada, karaokê, persistência do som-guia e compatibilidade dos dados salvos. A CI executa ambos os conjuntos.
+Os testes nativos do Node cobrem áudio, regras, armazenamento e estados de reprodução, incluindo cancelamento de operações pendentes. A CI valida também todos os arquivos no XSD oficial MusicXML 4.0, e um teste de migração compara o hash das notas e do andamento com as sequências originais. Playwright verifica o build em Chromium desktop e celular: catálogo, busca, velocidade, som, reprodução, pausa, retomada, karaokê, persistência do som-guia, compatibilidade dos dados salvos e alinhamento das oito faixas com as teclas em desktop, celular e tela cheia. A CI executa ambos os conjuntos.
 
 Para desenvolvimento simples, não há contêiner, banco, serviço remoto ou configuração de ambiente.

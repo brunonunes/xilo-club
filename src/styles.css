@@ -303,7 +303,7 @@ song-card {
   margin-top: 0;
 }
 .stage {
-  height: 300px;
+  height: 400px;
   position: relative;
   overflow: hidden;
   border-radius: 21px;
@@ -317,6 +317,13 @@ note-highway {
   left: 20px;
   right: 20px;
   bottom: 18px;
+  overflow: visible;
+  --keyboard-height: 108px;
+  --key-gutter: 7px;
+}
+.highway-track {
+  position: absolute;
+  inset: 0 0 var(--keyboard-height);
   overflow: hidden;
 }
 .lanes {
@@ -337,26 +344,17 @@ note-highway {
 .lane:last-child {
   border: 0;
 }
-.lane > span {
-  position: absolute;
-  bottom: 1px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: var(--key);
-  font-size: 13px;
-  font-weight: 650;
-}
 .falling-notes {
   position: absolute;
-  inset: 0 0 26px;
+  inset: 0;
 }
 .falling-note {
   position: absolute;
   width: 12.5%;
   height: 25px;
-  padding: 0 7px;
+  padding: 0 var(--key-gutter);
   will-change: top;
+  transform: translateY(-100%);
 }
 .falling-note > span {
   height: 100%;
@@ -378,16 +376,6 @@ note-highway {
 .falling-note:nth-child(n) {
   color: white;
 }
-.hit-line {
-  position: absolute;
-  bottom: 26px;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: #a9a8bb;
-  border-radius: 3px;
-  box-shadow: 0 4px 10px #3b355b0d;
-}
 .progress {
   position: absolute;
   bottom: 0;
@@ -401,15 +389,15 @@ note-highway {
   background: var(--blue);
   width: 0;
 }
-.instrument {
-  padding: 16px 0 0;
-}
 xylo-keys {
-  display: flex;
+  display: grid;
   align-items: flex-start;
-  gap: 8px;
-  height: 97px;
+  gap: 0;
+  height: var(--keyboard-height);
   padding-top: 0;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  position: absolute;
+  inset: auto 0 0;
 }
 .xylo-key {
   display: flex;
@@ -418,7 +406,6 @@ xylo-keys {
   justify-content: space-around;
   height: var(--length);
   min-width: 0;
-  flex: 1;
   border-radius: 13px;
   background: var(--key);
   color: #fff;
@@ -431,6 +418,7 @@ xylo-keys {
     filter 0.12s,
     transform 0.12s;
   touch-action: manipulation;
+  margin: 0 var(--key-gutter);
 }
 .xylo-key b {
   font-size: 23px;
@@ -451,7 +439,6 @@ xylo-keys {
   color: #655213;
 }
 .xylo-key.lit {
-  transform: translateY(3px);
   filter: brightness(1.16);
   box-shadow:
     0 2px 0 var(--shade),
@@ -616,16 +603,13 @@ xylo-keys:not([readonly]) .xylo-key:active {
     padding-top: 26px;
   }
   .stage {
-    height: 355px;
+    height: 455px;
   }
   .practice {
     padding: 34px;
   }
   .player-heading h2 {
     font-size: 38px;
-  }
-  xylo-keys {
-    height: 108px;
   }
   .transport {
     padding-top: 32px;
@@ -650,7 +634,7 @@ xylo-keys:not([readonly]) .xylo-key:active {
     font-size: 30px;
   }
   .stage {
-    height: 290px;
+    height: 390px;
   }
   .start-button {
     padding: 14px 19px;
@@ -725,13 +709,6 @@ xylo-keys:not([readonly]) .xylo-key:active {
     font-size: 13px;
     padding: 9px 22px 9px 8px;
     background-position: right 8px center;
-  }
-  .falling-note {
-    padding: 0 5px;
-  }
-  xylo-keys {
-    gap: 6px;
-    height: 93px;
   }
   .xylo-key {
     border-radius: 10px;
@@ -842,7 +819,7 @@ xylo-keys:not([readonly]) .xylo-key:active {
     height: 16px;
   }
   .stage {
-    height: 270px;
+    height: 370px;
     border-radius: 17px;
   }
   note-highway {
@@ -850,25 +827,15 @@ xylo-keys:not([readonly]) .xylo-key:active {
     right: 9px;
     top: 18px;
     bottom: 18px;
+    --key-gutter: 3px;
+    --keyboard-height: 94px;
   }
   .falling-note {
     height: 26px;
-    padding: 0 3px;
   }
   .falling-note > span {
     font-size: 13px;
     border-radius: 7px;
-  }
-  .lane > span {
-    font-size: 12px;
-  }
-  .instrument {
-    padding: 16px 0 0;
-  }
-  xylo-keys {
-    height: 97px;
-    gap: 5px;
-    padding-top: 0;
   }
   .xylo-key {
     border-radius: 9px;

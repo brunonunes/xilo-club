@@ -1,14 +1,20 @@
+import './xylo-keys.js';
 import { KEYS } from '../domain/keys.js';
 export class NoteHighway extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `<div class="lanes">${KEYS.map((k, i) => `<div class="lane" style="--key:${k.color}" data-lane="${i + 1}"><span>${i + 1}</span></div>`).join('')}</div><div class="falling-notes"></div><div class="hit-line"></div>`;
+    this.innerHTML = `<div class="highway-track"><div class="lanes">${KEYS.map((key, index) => `<div class="lane" style="--key:${key.color}" data-lane="${index + 1}"></div>`).join('')}</div><div class="falling-notes"></div></div><xylo-keys readonly aria-label="Cores do xilofone físico"></xylo-keys>`;
     this.pool = this.querySelector('.falling-notes');
+    this.keys = this.querySelector('xylo-keys');
     this.setNotes([]);
   }
   setNotes(events) {
+    this.keys.clear();
     this.events = events;
     this.pool.replaceChildren();
     this.visible = new Map();
+  }
+  flash(key) {
+    this.keys.flash(key);
   }
   frame(time, lead = 3.4) {
     for (const [i, el] of this.visible) {

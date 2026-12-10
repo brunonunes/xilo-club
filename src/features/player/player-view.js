@@ -3,7 +3,6 @@ import { icon } from '../../shared/html.js';
 export function bindPlayer(root, player, notice) {
   const $ = (selector) => root.querySelector(selector);
   const highway = $('note-highway');
-  const keys = $('#main-keys');
   const audio = $('#guide-audio');
   const countdown = $('#countdown');
   function progress() {
@@ -52,7 +51,7 @@ export function bindPlayer(root, player, notice) {
     highway.frame(player.elapsed);
     progress();
   });
-  player.addEventListener('strike', (event) => keys.flash(event.detail));
+  player.addEventListener('strike', (event) => highway.flash(event.detail));
   player.addEventListener('error', audioError);
   audio.addEventListener('ended', () => {
     if (player.running) player.finish();

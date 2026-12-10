@@ -253,3 +253,59 @@ test('practice keeps only the title, visual guide, lyrics and controls', async (
     page.getByRole('button', { name: 'Continuar', exact: true }),
   ).toBeVisible();
 });
+
+test('notes land directly on aligned xylophone keys', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/');
+  const highway = page.locator('note-highway');
+  await expect(highway.locator('xylo-keys')).toHaveCount(1);
+  await expect(page.locator('.instrument, #main-keys, .hit-line')).toHaveCount(
+    0,
+  );
+  async function checkAlignment() {
+    const geometry = await highway.evaluate((element) => {
+      element.setNotes(
+        Array.from({ length: 8 }, (_, index) => ({
+          key: index + 1,
+          at: 1,
+          index,
+        })),
+      );
+      element.frame(1);
+      const notes = element.querySelectorAll('.falling-note > span');
+      return [...element.querySelectorAll('.xylo-key')].map((key, index) => {
+        const bar = key.getBoundingClientRect();
+        const note = notes[index].getBoundingClientRect();
+        return {
+          center: Math.abs(bar.x + bar.width / 2 - note.x - note.width / 2),
+          landing: Math.abs(bar.top - note.bottom),
+          height: bar.height,
+        };
+      });
+    });
+    for (const key of geometry) {
+      expect(key.center).toBeLessThan(1);
+      expect(key.landing).toBeLessThan(1);
+    }
+    expect(geometry[7].height).toBeGreaterThan(geometry[0].height);
+    expect(geometry[6].height).toBeGreaterThan(geometry[0].height);
+  }
+  await checkAlignment();
+  if (testInfo.project.name === 'desktop') {
+    await page.getByRole('button', { name: 'Tela cheia', exact: true }).click();
+    await expect
+      .poll(() => page.evaluate(() => !!document.fullscreenElement))
+      .toBe(true);
+    await checkAlignment();
+    await page.evaluate(() => document.exitFullscreen());
+  }
+  await page.getByRole('button', { name: 'Recomeçar', exact: true }).click();
+  await page.getByRole('button', { name: 'Vamos tocar', exact: true }).click();
+  await page.locator('#guide-audio').evaluate((audio) => {
+    audio.currentTime = 3.03;
+  });
+  await expect(highway.locator('.xylo-key[data-key="5"]')).toHaveClass(/lit/);
+  await page.getByRole('button', { name: 'Recomeçar', exact: true }).click();
+  await expect(highway.locator('.xylo-key.lit')).toHaveCount(0);
+});

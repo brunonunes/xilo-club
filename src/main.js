@@ -1,4 +1,3 @@
-import './components/xylo-keys.js';
 import './components/song-card.js';
 import './components/note-highway.js';
 import { loadCatalog } from './infrastructure/musicxml.js';
