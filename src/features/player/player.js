@@ -23,7 +23,6 @@ export class Player extends EventTarget {
     this.frameId = 0;
     this.events = [];
     this.total = 0;
-    this.noteCount = 0;
     this.elapsed = -LEAD_IN;
     this.hasStarted = false;
     this.played = new Set();
@@ -49,7 +48,6 @@ export class Player extends EventTarget {
       this,
       timelineFor(this.song.notes, this.song.bpm, this.speed),
     );
-    this.noteCount = this.events.filter((event) => event.key).length;
     this.prepared = false;
     this.status = this.song.notes.length ? 'ready' : 'planned';
     this.notify('reset');

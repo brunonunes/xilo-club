@@ -1,37 +1,25 @@
-import { formatTime } from '../../domain/song.js';
-import { escapeHTML, icon } from '../../shared/html.js';
+import { icon } from '../../shared/html.js';
 
 export function bindPlayer(root, player, notice) {
   const $ = (selector) => root.querySelector(selector);
   const highway = $('note-highway');
   const keys = $('#main-keys');
   const audio = $('#guide-audio');
-  const message = (title, subtitle) => {
-    $('#stage-message').classList.remove('hidden');
-    $('#stage-message').innerHTML =
-      `<span class="sparkle">${icon('music')}</span><strong>${escapeHTML(title)}</strong><span>${escapeHTML(subtitle)}</span>`;
-  };
+  const countdown = $('#countdown');
   function progress() {
     const current = Math.max(0, Math.min(player.elapsed, player.total));
-    $('#clock').textContent =
-      `${formatTime(current)} / ${formatTime(player.total)}`;
+    $('.progress').setAttribute(
+      'aria-valuenow',
+      String(player.total ? Math.round((current / player.total) * 100) : 0),
+    );
     $('#progress-fill').style.width = player.total
       ? `${(current / player.total) * 100}%`
       : '0%';
-    $('#notes-count').textContent =
-      `${player.played.size} / ${player.noteCount}`;
   }
   function render() {
     if (!player.song) return;
-    const { song, running, starting, hasStarted, elapsed, total, status } =
-      player;
+    const { song, running, starting, hasStarted, elapsed, total } = player;
     $('#song-title').textContent = song.title;
-    $('#song-tag').textContent = song.tag;
-    $('#song-level').textContent = song.notes.length
-      ? 'Pronta para tocar'
-      : 'Em preparação';
-    $('#song-subtitle').textContent = song.description;
-    $('#bpm-label').textContent = `${Math.round(song.bpm * player.speed)} BPM`;
     let label = 'Vamos tocar';
     if (hasStarted) label = elapsed >= total ? 'Tocar de novo' : 'Continuar';
     if (!song.notes.length) label = 'Em breve';
@@ -41,27 +29,8 @@ export function bindPlayer(root, player, notice) {
       `${icon(running ? 'pause' : 'play')}<span>${label}</span>`;
     $('#play').disabled = starting || !song.notes.length;
     $('#sound').setAttribute('aria-pressed', String(player.guide));
-    if (running) {
-      $('#audio-message').textContent = '';
-      $('#stage-message').classList.add('hidden');
-    }
-    if (status === 'ready' || status === 'planned') {
-      message(
-        song.notes.length ? 'Sua vez!' : 'Em breve no xilofone',
-        song.notes.length
-          ? 'Siga as cores e toque no seu xilofone.'
-          : 'Esta música já faz parte do repertório.',
-      );
-    }
-    if (status === 'finished')
-      message('Muito bem!', 'Que tal tocar mais uma vez?');
-    const statuses = {
-      ready: 'Prepare seu xilofone',
-      planned: 'Em preparação',
-      paused: 'Em pausa',
-      finished: 'Música concluída',
-    };
-    if (statuses[status]) $('#play-status').textContent = statuses[status];
+    if (running) $('#audio-message').textContent = '';
+    if (!running) countdown.hidden = true;
     progress();
   }
   function audioError() {
@@ -73,14 +42,13 @@ export function bindPlayer(root, player, notice) {
   player.addEventListener('change', render);
   player.addEventListener('reset', () => {
     highway.setNotes(player.events);
-    highway.frame(0);
+    highway.frame(player.elapsed);
     $('#audio-message').textContent = '';
   });
   player.addEventListener('frame', () => {
-    $('#play-status').textContent =
-      player.elapsed < 0
-        ? `Prepare as baquetas… ${Math.ceil(-player.elapsed)}`
-        : 'Toque a cor quando ela chegar à linha';
+    countdown.hidden = !player.running || player.elapsed >= 0;
+    countdown.value =
+      player.elapsed < 0 ? String(Math.ceil(-player.elapsed)) : '';
     highway.frame(player.elapsed);
     progress();
   });
@@ -114,7 +82,6 @@ export function bindPlayer(root, player, notice) {
   });
   root.addEventListener('keydown', (event) => {
     if (
-      $('#dialog').open ||
       event.repeat ||
       /INPUT|TEXTAREA|SELECT|BUTTON/.test(event.target.tagName)
     )

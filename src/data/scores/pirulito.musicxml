@@ -11,9 +11,7 @@
     </encoding>
     <source>Repertório tradicional; adaptação para oito teclas do Xilo Club.</source>
     <miscellaneous>
-      <miscellaneous-field name="xilo-club:tag">Cantiga de roda</miscellaneous-field>
       <miscellaneous-field name="xilo-club:icon">cake</miscellaneous-field>
-      <miscellaneous-field name="xilo-club:description">Toque as notas repetidas no ritmo da cantiga.</miscellaneous-field>
       <miscellaneous-field name="xilo-club:order">11</miscellaneous-field>
     </miscellaneous>
   </identification>

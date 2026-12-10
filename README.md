@@ -63,7 +63,6 @@ src/
   features/
     library/       # Busca e leitura compatível da biblioteca local
     player/        # Estado de reprodução e conexão com a interface
-    help/          # Ajuda sobre o instrumento
     lyrics/        # Karaokê por palavra, sincronizado com o áudio
     preferences/   # Preferência de som-guia em localStorage
   components/      # Web Components reutilizáveis
@@ -79,7 +78,7 @@ Para adicionar uma música, coloque um novo arquivo `.musicxml` em `src/data/sco
 
 ## Repertório e dados locais
 
-O repertório usa arquivos **MusicXML 4.0 `score-partwise`** em `src/data/scores/`. Cada arquivo é a fonte única para título, autoria, andamento, notas e letras. O nome do arquivo define o identificador estável. Categoria, ícone, descrição e ordem são opcionais e ficam no próprio MusicXML; sem eles, o aplicativo usa valores padrão. Os arquivos podem ser abertos em editores compatíveis com MusicXML.
+O repertório usa arquivos **MusicXML 4.0 `score-partwise`** em `src/data/scores/`. Cada arquivo é a fonte única para título, autoria, andamento, notas e letras. O nome do arquivo define o identificador estável. Ícone e ordem são opcionais e ficam no próprio MusicXML; sem eles, o aplicativo usa valores padrão. Os arquivos podem ser abertos em editores compatíveis com MusicXML.
 
 O leitor suporta uma parte monofônica de Dó4 a Dó5, pausas, durações em `divisions`, ligaduras, andamento constante e a primeira estrofe. Escreva repetições por extenso; acordes, transposição e múltiplas partes não são suportados. Confira a afinação e a ordem das teclas do instrumento.
 

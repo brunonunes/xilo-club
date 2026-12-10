@@ -139,7 +139,6 @@ export function parseMusicXML(source, Parser = globalThis.DOMParser) {
     bpm: tempos[0],
     notes,
     lyrics,
-    tag: fields.get('xilo-club:tag') || 'Cantigas',
     emoji: fields.get('xilo-club:icon'),
   });
   return {
@@ -148,11 +147,7 @@ export function parseMusicXML(source, Parser = globalThis.DOMParser) {
     bpm: song.bpm,
     notes: song.notes,
     lyrics: song.lyrics,
-    tag: song.tag,
     emoji: song.emoji,
-    description:
-      fields.get('xilo-club:description')?.slice(0, 240) ||
-      'Siga as cores e toque no seu xilofone.',
     order: Number.isFinite(order) ? order : Infinity,
   };
 }

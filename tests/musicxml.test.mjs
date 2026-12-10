@@ -102,9 +102,9 @@ test('adding and removing a MusicXML entry needs no catalog registration', () =>
   )[0];
   assert.equal(song.id, 'new-song');
   assert.equal(song.title, 'Exemplo de letra');
-  assert.equal(song.tag, 'Cantigas');
+  assert.equal('tag' in song, false);
   assert.equal(song.emoji, 'flower');
-  assert.equal(song.description, 'Siga as cores e toque no seu xilofone.');
+  assert.equal('description' in song, false);
   assert.deepEqual(loadCatalog({}, DOMParser), []);
   assert.equal(
     loadCatalog(
@@ -121,7 +121,7 @@ test('adding and removing a MusicXML entry needs no catalog registration', () =>
 test('MusicXML presentation fields are optional and ordering is deterministic', () => {
   const customized = fixture.replace(
     '<part-list>',
-    '<identification><miscellaneous><miscellaneous-field name="xilo-club:tag">Teste</miscellaneous-field><miscellaneous-field name="xilo-club:icon">sun</miscellaneous-field><miscellaneous-field name="xilo-club:order">1</miscellaneous-field><miscellaneous-field name="xilo-club:description">Minha descrição</miscellaneous-field></miscellaneous></identification><part-list>',
+    '<identification><miscellaneous><miscellaneous-field name="xilo-club:icon">sun</miscellaneous-field><miscellaneous-field name="xilo-club:order">1</miscellaneous-field></miscellaneous></identification><part-list>',
   );
   const songs = loadCatalog(
     {
@@ -132,9 +132,7 @@ test('MusicXML presentation fields are optional and ordering is deterministic', 
     DOMParser,
   );
   assert.equal(songs[0].id, 'first');
-  assert.equal(songs[0].tag, 'Teste');
   assert.equal(songs[0].emoji, 'sun');
-  assert.equal(songs[0].description, 'Minha descrição');
   assert.equal(songs[1].title, 'Exemplo de letra');
   assert.throws(
     () =>

@@ -22,7 +22,9 @@ test('catalog, search, guide, tempo and native playback work', async ({
     'Brilha, Brilha, Estrelinha',
   );
   await page.getByLabel('Velocidade', { exact: true }).selectOption('0.6');
-  await expect(page.locator('#bpm-label')).toHaveText('49 BPM');
+  await expect(page.getByLabel('Velocidade', { exact: true })).toHaveValue(
+    '0.6',
+  );
   await page.locator('#sound').click();
   await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'false');
   await page.getByRole('button', { name: 'Vamos tocar', exact: true }).click();
@@ -35,17 +37,19 @@ test('catalog, search, guide, tempo and native playback work', async ({
     )
     .toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Pausar', exact: true }).click();
-  await expect(page.locator('#play-status')).toHaveText('Em pausa');
+  await expect(page.locator('#guide-audio')).toHaveJSProperty('paused', true);
+  await expect(
+    page.getByRole('button', { name: 'Continuar', exact: true }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Continuar', exact: true }).click();
   await expect(
     page.getByRole('button', { name: 'Pausar', exact: true }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Recomeçar', exact: true }).click();
-  await expect(page.locator('#notes-count')).toHaveText('0 / 42');
-  await page.getByRole('button', { name: 'Como brincar', exact: true }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('button', { name: 'Fechar', exact: true }).click();
-  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await expect(page.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuenow',
+    '0',
+  );
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -90,7 +94,9 @@ test('the library only lists playable songs', async ({ page }) => {
   for (let index = 0; index < count; index++) {
     await page.locator('song-card button').nth(index).click();
     await expect(page.locator('#play')).toBeEnabled();
-    await expect(page.locator('#song-level')).toHaveText('Pronta para tocar');
+    await expect(
+      page.getByRole('button', { name: 'Vamos tocar', exact: true }),
+    ).toBeVisible();
   }
   await expect(page.locator('.song-card.planned')).toHaveCount(0);
 });
@@ -114,10 +120,13 @@ test('playback reaches completion and can start again', async ({ page }) => {
   await page.getByRole('searchbox').fill('Faixa curta');
   await page.locator('song-card button').click();
   await page.getByRole('button', { name: 'Vamos tocar', exact: true }).click();
-  await expect(page.locator('#play-status')).toHaveText('Música concluída', {
-    timeout: 10000,
-  });
-  await expect(page.locator('#notes-count')).toHaveText('1 / 1');
+  await expect(
+    page.getByRole('button', { name: 'Tocar de novo', exact: true }),
+  ).toBeVisible({ timeout: 10000 });
+  await expect(page.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuenow',
+    '100',
+  );
   await page
     .getByRole('button', { name: 'Tocar de novo', exact: true })
     .click();
@@ -210,4 +219,37 @@ test('blocked storage does not prevent MusicXML catalog loading', async ({
   await expect(page.locator('#song-title')).toHaveText('Feliz Aniversário');
   await page.locator('#sound').click();
   await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('practice keeps only the title, visual guide, lyrics and controls', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('Peixe Vivo');
+  await page.locator('song-card button').click();
+  await expect(page.locator('#song-title')).toHaveText('Peixe Vivo');
+  await expect(
+    page.locator(
+      '#help, dialog, footer, .song-overline, #song-subtitle, .stage-top, .stage-bottom, .instrument-label, .stage-message',
+    ),
+  ).toHaveCount(0);
+  await expect(page.getByText('Cantiga de roda', { exact: true })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByText('Pronta para tocar', { exact: true }),
+  ).toHaveCount(0);
+  await page.getByRole('button', { name: 'Vamos tocar', exact: true }).click();
+  await expect(page.locator('#countdown')).toBeVisible();
+  await expect(page.locator('#countdown')).toHaveText(/[123]/);
+  await page.locator('#guide-audio').evaluate((audio) => {
+    audio.currentTime = 3.1;
+  });
+  await expect(page.locator('#countdown')).toBeHidden();
+  await expect(page.locator('#lyrics .active')).toHaveText('Como');
+  await page.getByRole('button', { name: 'Pausar', exact: true }).click();
+  await expect(page.getByText('Em pausa', { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole('button', { name: 'Continuar', exact: true }),
+  ).toBeVisible();
 });

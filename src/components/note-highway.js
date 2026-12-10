@@ -1,7 +1,7 @@
 import { KEYS } from '../domain/keys.js';
 export class NoteHighway extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `<div class="lanes">${KEYS.map((k, i) => `<div class="lane" style="--key:${k.color}" data-lane="${i + 1}"><span>${i + 1}</span></div>`).join('')}</div><div class="falling-notes"></div><div class="hit-line"><span>Toque no xilofone</span></div>`;
+    this.innerHTML = `<div class="lanes">${KEYS.map((k, i) => `<div class="lane" style="--key:${k.color}" data-lane="${i + 1}"><span>${i + 1}</span></div>`).join('')}</div><div class="falling-notes"></div><div class="hit-line"></div>`;
     this.pool = this.querySelector('.falling-notes');
     this.setNotes([]);
   }

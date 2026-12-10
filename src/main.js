@@ -7,9 +7,7 @@ import { bindPreferences } from './features/preferences/preferences.js';
 import { loadLibrary, bindLibrary } from './features/library/library.js';
 import { Player } from './features/player/player.js';
 import { bindPlayer } from './features/player/player-view.js';
-import { bindHelp } from './features/help/help.js';
 import { XyloAudio } from './infrastructure/audio.js';
-import { createDialog } from './shared/dialog.js';
 import { createNotice } from './shared/notice.js';
 
 const sources = import.meta.glob('./data/scores/*.musicxml', {
@@ -29,10 +27,8 @@ const storage = {
 const songs = loadLibrary(catalog, storage);
 bindPreferences(player, storage);
 const notice = createNotice(root.querySelector('#toast'));
-const openDialog = createDialog(root, () => player.pause());
 bindPlayer(root, player, notice);
 bindLyrics(root.querySelector('#lyrics'), player);
-bindHelp(root, openDialog);
 player.select(songs[0]);
 bindLibrary(root, songs, player);
 window.addEventListener('pagehide', (event) => {

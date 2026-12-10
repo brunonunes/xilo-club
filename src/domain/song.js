@@ -2,8 +2,6 @@ import { validateLyrics } from './lyrics.js';
 
 export const duration = (song) =>
   (song.notes.reduce((sum, n) => sum + n[1], 0) * 60) / song.bpm;
-export const formatTime = (seconds) =>
-  `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 export function validateSong(s) {
   if (
     !s ||
@@ -35,13 +33,10 @@ export function validateSong(s) {
     id: typeof s.id === 'string' ? s.id : crypto.randomUUID(),
     title: s.title.trim(),
     artist: String(s.artist || 'Minha música').slice(0, 100),
-    tag: String(s.tag || 'Minhas músicas').slice(0, 40),
     emoji: ['cake', 'sun', 'bird', 'flower', 'balloon'].includes(s.emoji)
       ? s.emoji
       : 'flower',
     bpm: s.bpm,
-    level: s.notes.length ? 'Minha sequência' : 'Na sua lista',
-    description: 'Uma música do seu repertório.',
     notes: s.notes.map((n) => [...n]),
     lyrics: validateLyrics(
       s.lyrics,

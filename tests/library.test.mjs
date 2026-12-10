@@ -51,12 +51,12 @@ test('unavailable or corrupted storage falls back to the catalog', () => {
   );
 });
 
-test('search matches titles, artists and tags without case sensitivity', () => {
+test('search matches titles and artists without case sensitivity', () => {
   assert.ok(
     filterSongs(SONGS, '  FELIZ  ').some((song) => song.id === 'birthday'),
   );
   assert.ok(filterSongs(SONGS, 'tradicional').length > 0);
-  assert.ok(filterSongs(SONGS, 'ninar').length > 0);
+  assert.ok(filterSongs(SONGS, 'nana').length > 0);
   assert.equal(filterSongs(SONGS, 'not-a-song').length, 0);
 });
 

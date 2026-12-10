@@ -11,9 +11,7 @@
     </encoding>
     <source>Repertório tradicional; adaptação para oito teclas do Xilo Club.</source>
     <miscellaneous>
-      <miscellaneous-field name="xilo-club:tag">Festa junina</miscellaneous-field>
       <miscellaneous-field name="xilo-club:icon">balloon</miscellaneous-field>
-      <miscellaneous-field name="xilo-club:description">O arraiá começa no xilofone.</miscellaneous-field>
       <miscellaneous-field name="xilo-club:order">5</miscellaneous-field>
     </miscellaneous>
   </identification>

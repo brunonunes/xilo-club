@@ -11,9 +11,7 @@
     <source>Repertório tradicional; adaptação para oito teclas do Xilo Club.</source>
     <miscellaneous>
       <miscellaneous-field name="xilo-club:lyrics-status">Instrumental; letra brasileira não incluída por direitos autorais.</miscellaneous-field>
-      <miscellaneous-field name="xilo-club:tag">Celebração</miscellaneous-field>
       <miscellaneous-field name="xilo-club:icon">cake</miscellaneous-field>
-      <miscellaneous-field name="xilo-club:description">Adaptação de oitavas para 8 teclas.</miscellaneous-field>
       <miscellaneous-field name="xilo-club:order">0</miscellaneous-field>
     </miscellaneous>
   </identification>

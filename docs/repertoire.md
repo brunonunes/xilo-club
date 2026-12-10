@@ -10,14 +10,12 @@ Título, autoria, andamento, notas e letras usam os elementos MusicXML padrão. 
 
 ```xml
 <miscellaneous>
-  <miscellaneous-field name="xilo-club:tag">Cantiga de roda</miscellaneous-field>
   <miscellaneous-field name="xilo-club:icon">flower</miscellaneous-field>
-  <miscellaneous-field name="xilo-club:description">Uma cantiga para tocar devagar.</miscellaneous-field>
   <miscellaneous-field name="xilo-club:order">10</miscellaneous-field>
 </miscellaneous>
 ```
 
-Todos são opcionais. Sem eles, a categoria é **Cantigas**, o ícone é `flower` e a descrição é **Siga as cores e toque no seu xilofone.** Os ícones disponíveis são `cake`, `sun`, `bird`, `flower` e `balloon`. A ordem explícita vem primeiro; músicas sem ordem são organizadas alfabeticamente por título.
+Ambos são opcionais. Sem ícone explícito, o aplicativo usa `flower`. Os ícones disponíveis são `cake`, `sun`, `bird`, `flower` e `balloon`. A ordem explícita vem primeiro; músicas sem ordem são organizadas alfabeticamente por título.
 
 ## Perfil do aplicativo
 

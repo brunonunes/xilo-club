@@ -11,9 +11,7 @@
     </encoding>
     <source>https://brasilescola.uol.com.br/folclore/bichopapao.htm</source>
     <miscellaneous>
-      <miscellaneous-field name="xilo-club:tag">Cantiga de ninar</miscellaneous-field>
       <miscellaneous-field name="xilo-club:icon">flower</miscellaneous-field>
-      <miscellaneous-field name="xilo-club:description">Uma melodia de ninar para tocar devagar.</miscellaneous-field>
       <miscellaneous-field name="xilo-club:order">13</miscellaneous-field>
     </miscellaneous>
   </identification>

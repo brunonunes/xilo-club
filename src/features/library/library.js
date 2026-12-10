@@ -26,9 +26,7 @@ export function loadLibrary(catalog, storage) {
 export function filterSongs(songs, term) {
   const query = term.trim().toLocaleLowerCase('pt-BR');
   return songs.filter((song) =>
-    `${song.title} ${song.artist} ${song.tag}`
-      .toLocaleLowerCase('pt-BR')
-      .includes(query),
+    `${song.title} ${song.artist}`.toLocaleLowerCase('pt-BR').includes(query),
   );
 }
 
