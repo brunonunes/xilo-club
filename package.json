@@ -1,0 +1,39 @@
+{
+  "name": "xilo-club",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Guia de cantigas por cores para xilofone de oito teclas.",
+  "license": "MIT",
+  "author": "Bruno Nunes",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brunonunes/xilo-club.git"
+  },
+  "homepage": "https://github.com/brunonunes/xilo-club#readme",
+  "bugs": {
+    "url": "https://github.com/brunonunes/xilo-club/issues"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
+    "build": "vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm test && npm run build",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.0.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.2"
+  }
+}

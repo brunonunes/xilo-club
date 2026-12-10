@@ -1,0 +1,11 @@
+name: Sugerir uma funcionalidade
+description: Proponha uma melhoria para o Xilo Club.
+title: '[Feature]: '
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Problema e proposta
+      description: Qual necessidade a funcionalidade resolve? Como deveria funcionar?
+    validations:
+      required: true

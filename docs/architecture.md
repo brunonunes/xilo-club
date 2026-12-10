@@ -1,0 +1,37 @@
+# Arquitetura
+
+O Xilo Club é uma aplicação estática organizada em módulos ES. Vite cuida do desenvolvimento e do build; não há framework nem dependências de execução. A interface usa HTML semântico, CSS e Web Components nativos.
+
+## Responsabilidades e dependências
+
+- `domain/` contém funções puras sobre músicas e tempo, sem importar DOM, áudio ou módulos de interface. O lint impede dependências do domínio e do controlador de reprodução em componentes, infraestrutura e utilitários de interface.
+- `data/songs.js` declara o catálogo. Adicionar uma música não exige alterar o player.
+- `features/library/` valida dados persistidos, combina a biblioteca com o catálogo e implementa a busca. A leitura recebe o storage como dependência, permitindo testar erros sem navegador.
+- `features/player/player.js` controla reprodução, pausa, velocidade, contagem e conclusão. Recebe áudio e agendador como dependências; publica eventos nativos `change`, `reset`, `frame`, `strike` e `error`.
+- `features/player/player-view.js` traduz os eventos em DOM e os controles em comandos. Não sintetiza áudio nem calcula a linha do tempo.
+- `infrastructure/audio.js` sintetiza PCM WAV e encapsula `HTMLAudioElement`. Seu relógio é a referência para o guia visual e a melodia, evitando dois relógios divergentes. A síntese é feita sob demanda e os object URLs são liberados ao substituir ou descartar o áudio.
+- `components/` contém elementos visuais. Importar os módulos registra os Web Components. Regras de negócio ficam fora deles.
+- `main.js` instancia e conecta os módulos uma única vez.
+
+## Ciclo de reprodução
+
+1. Selecionar música ou velocidade interrompe a operação anterior e redefine a linha do tempo.
+2. O clique de reprodução gera o áudio se necessário e chama `play()` durante o gesto do usuário.
+3. Cada frame lê `audio.currentTime`. A mesma linha do tempo define notas, pausas e progresso.
+4. Pausar conserva o áudio e a posição; recomeçar invalida a faixa preparada.
+5. Cada operação assíncrona possui um identificador. Uma promessa antiga de `play()` não pode iniciar a música depois de uma troca, reset ou pausa.
+6. Ocultar a página ou abrir ajuda pausa a reprodução. O descarte libera os recursos de áudio.
+
+## Novas funcionalidades
+
+Implemente regras e transformações como funções sem DOM; coloque o fluxo em uma feature e componha a inicialização em `main.js`. Compartilhe componentes somente quando houver reutilização real. Uma nova tela ou controle não deve conhecer detalhes da síntese WAV.
+
+O contrato atual de uma música é `{ id, title, artist, tag, emoji, bpm, level, description, notes }`. As notas usam `[tecla, tempos]`, com tecla 0 para pausa e 1–8 para o instrumento. `validateSong()` é a fronteira para registros externos: limita andamento, tamanho, duração e ícones, normaliza metadados e copia as notas. Os limites são 2.000 eventos e 10 minutos no andamento original. As velocidades da interface são 0,6×, 0,8×, 1× e 1,2×.
+
+Qualquer recurso futuro de escrita deve validar entradas e preservar a compatibilidade da chave `xilo-club-songs-v1`, ou implementar uma migração explícita. Conteúdo dinâmico usa `textContent`; templates que incluem texto externo usam `escapeHTML()`. O corpo de um diálogo aceita apenas markup confiável do aplicativo.
+
+## Verificação
+
+Os testes nativos do Node cobrem áudio, regras, armazenamento e estados de reprodução, incluindo cancelamento de operações pendentes. Playwright verifica o build em Chromium desktop e celular: catálogo, busca, velocidade, som, reprodução, pausa, retomada, ajuda e compatibilidade dos dados salvos. A CI executa ambos os conjuntos.
+
+Para desenvolvimento simples, não há contêiner, banco, serviço remoto ou configuração de ambiente.

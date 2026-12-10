@@ -1,0 +1,127 @@
+import { test, expect } from '@playwright/test';
+
+test('catalog, search, guide, tempo and native playback work', async ({
+  page,
+}) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (['error', 'warning'].includes(message.type()))
+      errors.push(message.text());
+  });
+  await page.goto('/');
+  await expect(page).toHaveTitle('Xilo Club');
+  await expect(page.locator('#song-title')).toHaveText('Feliz Aniversário');
+  await expect(page.locator('vite-error-overlay')).toHaveCount(0);
+  await expect(page.locator('.brand')).toHaveText('Xilo Club');
+  await page.getByRole('searchbox').fill('xyznotfound');
+  await expect(page.getByText('Nenhuma música encontrada.')).toBeVisible();
+  await page.getByRole('searchbox').fill('estrelinha');
+  await page.locator('song-card button').click();
+  await expect(page.locator('#song-title')).toHaveText(
+    'Brilha, Brilha, Estrelinha',
+  );
+  await page.getByLabel('Velocidade', { exact: true }).selectOption('0.6');
+  await expect(page.locator('#bpm-label')).toHaveText('49 BPM');
+  await page.locator('#sound').click();
+  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: 'Vamos tocar', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Pausar', exact: true }),
+  ).toBeVisible();
+  await expect
+    .poll(() =>
+      page.locator('#guide-audio').evaluate((audio) => audio.currentTime),
+    )
+    .toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Pausar', exact: true }).click();
+  await expect(page.locator('#play-status')).toHaveText('Em pausa');
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Pausar', exact: true }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Recomeçar', exact: true }).click();
+  await expect(page.locator('#notes-count')).toHaveText('0 / 42');
+  await page.getByRole('button', { name: 'Como brincar', exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: 'Fechar', exact: true }).click();
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('saved songs remain readable and untrusted titles cannot inject markup', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'xilo-club-songs-v1',
+      JSON.stringify([
+        {
+          id: 'saved',
+          title: '<img src=x onerror="alert(1)">',
+          artist: 'Local',
+          bpm: 90,
+          notes: [[1, 1]],
+        },
+      ]),
+    );
+  });
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('Local');
+  await page.locator('song-card button').click();
+  await expect(page.locator('#song-title')).toHaveText(
+    '<img src=x onerror="alert(1)">',
+  );
+  await expect(page.locator('song-card img')).toHaveCount(0);
+  await page.reload();
+  await page.getByRole('searchbox').fill('Local');
+  await expect(page.locator('song-card')).toHaveCount(1);
+});
+
+test('reference-only songs show an unavailable playback state', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('Aquarela');
+  await page.locator('song-card button').click();
+  await expect(
+    page.getByRole('button', { name: 'Em breve', exact: true }),
+  ).toBeDisabled();
+  await expect(page.locator('#play-status')).toHaveText('Em preparação');
+});
+
+test('playback reaches completion and can start again', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'xilo-club-songs-v1',
+      JSON.stringify([
+        {
+          id: 'short',
+          title: 'Faixa curta',
+          artist: 'Local',
+          bpm: 200,
+          notes: [[1, 0.25]],
+        },
+      ]),
+    );
+  });
+  await page.goto('/');
+  await page.getByRole('searchbox').fill('Faixa curta');
+  await page.locator('song-card button').click();
+  await page.getByRole('button', { name: 'Vamos tocar', exact: true }).click();
+  await expect(page.locator('#play-status')).toHaveText('Música concluída', {
+    timeout: 10000,
+  });
+  await expect(page.locator('#notes-count')).toHaveText('1 / 1');
+  await page
+    .getByRole('button', { name: 'Tocar de novo', exact: true })
+    .click();
+  await expect(
+    page.getByRole('button', { name: 'Pausar', exact: true }),
+  ).toBeVisible();
+});
