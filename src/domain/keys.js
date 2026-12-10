@@ -26,3 +26,11 @@ export const KEYS = [
     hz: 523.25,
   },
 ];
+
+// Visual order is independent of MusicXML key numbers and audio pitches.
+export const KEY_LAYOUT = KEYS.map((key, index) => ({
+  ...key,
+  number: index + 1,
+})).reverse();
+export const keyColumn = (number) =>
+  KEY_LAYOUT.findIndex((key) => key.number === number);

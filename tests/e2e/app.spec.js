@@ -273,23 +273,46 @@ test('notes land directly on aligned xylophone keys', async ({
         })),
       );
       element.frame(1);
-      const notes = element.querySelectorAll('.falling-note > span');
-      return [...element.querySelectorAll('.xylo-key')].map((key, index) => {
+      return [...element.querySelectorAll('.xylo-key')].map((key) => {
         const bar = key.getBoundingClientRect();
-        const note = notes[index].getBoundingClientRect();
+        const marker = element.querySelector(
+          `.falling-note[data-key="${key.dataset.key}"] > span`,
+        );
+        const note = marker.getBoundingClientRect();
+        const lane = element
+          .querySelector(`.lane[data-lane="${key.dataset.key}"]`)
+          .getBoundingClientRect();
+        const surface = element.getBoundingClientRect();
         return {
           center: Math.abs(bar.x + bar.width / 2 - note.x - note.width / 2),
           landing: Math.abs(bar.top - note.bottom),
           height: bar.height,
+          number: Number(key.dataset.key),
+          label: key.getAttribute('aria-label'),
+          colorMatches:
+            getComputedStyle(key).backgroundColor ===
+            getComputedStyle(marker).backgroundColor,
+          laneCenter: Math.abs(lane.x + lane.width / 2 - bar.x - bar.width / 2),
+          laneBottom: Math.abs(lane.bottom - surface.bottom),
+          trackBottom: element
+            .querySelector('.highway-track')
+            .getBoundingClientRect().bottom,
+          laneBottomPosition: lane.bottom,
         };
       });
     });
     for (const key of geometry) {
       expect(key.center).toBeLessThan(1);
       expect(key.landing).toBeLessThan(1);
+      expect(key.colorMatches).toBe(true);
+      expect(key.laneCenter).toBeLessThan(1);
+      expect(key.laneBottom).toBeLessThan(1);
+      expect(key.laneBottomPosition).toBeGreaterThan(key.trackBottom);
     }
-    expect(geometry[7].height).toBeGreaterThan(geometry[0].height);
-    expect(geometry[6].height).toBeGreaterThan(geometry[0].height);
+    expect(geometry.map((key) => key.number)).toEqual([8, 7, 6, 5, 4, 3, 2, 1]);
+    expect(geometry[0].height).toBeGreaterThan(geometry[7].height);
+    expect(geometry[0].label).toContain('Vermelho');
+    expect(geometry[7].label).toContain('Roxo');
   }
   await checkAlignment();
   if (testInfo.project.name === 'desktop') {

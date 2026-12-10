@@ -1,8 +1,8 @@
 import './xylo-keys.js';
-import { KEYS } from '../domain/keys.js';
+import { KEY_LAYOUT, keyColumn } from '../domain/keys.js';
 export class NoteHighway extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `<div class="highway-track"><div class="lanes">${KEYS.map((key, index) => `<div class="lane" style="--key:${key.color}" data-lane="${index + 1}"></div>`).join('')}</div><div class="falling-notes"></div></div><xylo-keys readonly aria-label="Cores do xilofone físico"></xylo-keys>`;
+    this.innerHTML = `<div class="lanes" aria-hidden="true">${KEY_LAYOUT.map((key) => `<div class="lane" style="--key:${key.color}" data-lane="${key.number}"></div>`).join('')}</div><div class="highway-track"><div class="falling-notes"></div></div><xylo-keys readonly aria-label="Cores do xilofone físico"></xylo-keys>`;
     this.pool = this.querySelector('.falling-notes');
     this.keys = this.querySelector('xylo-keys');
     this.setNotes([]);
@@ -29,8 +29,10 @@ export class NoteHighway extends HTMLElement {
       if (!el) {
         el = document.createElement('div');
         el.className = 'falling-note';
-        el.style.setProperty('--key', KEYS[n.key - 1].color);
-        el.style.left = `${(n.key - 1) * 12.5}%`;
+        const column = keyColumn(n.key);
+        el.dataset.key = String(n.key);
+        el.style.setProperty('--key', KEY_LAYOUT[column].color);
+        el.style.left = `${(column * 100) / KEY_LAYOUT.length}%`;
         el.innerHTML = `<span>${n.key}</span>`;
         this.pool.append(el);
         this.visible.set(i, el);

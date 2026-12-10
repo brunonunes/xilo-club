@@ -92,6 +92,7 @@ p {
   background: white;
   box-shadow: 0 2px 7px #00000006;
   transform: rotate(-7deg);
+  flex-direction: row-reverse;
 }
 .brand-mark i {
   width: 6px;
@@ -313,22 +314,22 @@ song-card {
 note-highway {
   display: block;
   position: absolute;
-  top: 18px;
-  left: 20px;
-  right: 20px;
-  bottom: 18px;
   overflow: visible;
   --keyboard-height: 108px;
   --key-gutter: 7px;
+  inset: 0;
+  --lane-inset: 20px;
+  --track-inset: 18px;
 }
 .highway-track {
   position: absolute;
-  inset: 0 0 var(--keyboard-height);
+  inset: var(--track-inset) var(--lane-inset)
+    calc(var(--track-inset) + var(--keyboard-height));
   overflow: hidden;
 }
 .lanes {
   position: absolute;
-  inset: 0;
+  inset: 0 var(--lane-inset);
   display: grid;
   grid-template-columns: repeat(8, 1fr);
 }
@@ -397,7 +398,7 @@ xylo-keys {
   padding-top: 0;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   position: absolute;
-  inset: auto 0 0;
+  inset: auto var(--lane-inset) var(--track-inset);
 }
 .xylo-key {
   display: flex;
@@ -732,6 +733,7 @@ xylo-keys:not([readonly]) .xylo-key:active {
     width: 45px;
     height: 47px;
     border-radius: 14px;
+    flex-direction: row-reverse;
   }
   .brand {
     gap: 11px;
@@ -823,12 +825,9 @@ xylo-keys:not([readonly]) .xylo-key:active {
     border-radius: 17px;
   }
   note-highway {
-    left: 9px;
-    right: 9px;
-    top: 18px;
-    bottom: 18px;
     --key-gutter: 3px;
     --keyboard-height: 94px;
+    --lane-inset: 9px;
   }
   .falling-note {
     height: 26px;
