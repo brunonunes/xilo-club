@@ -309,10 +309,22 @@ test('notes land directly on aligned xylophone keys', async ({
       expect(key.laneBottom).toBeLessThan(1);
       expect(key.laneBottomPosition).toBeGreaterThan(key.trackBottom);
     }
-    expect(geometry.map((key) => key.number)).toEqual([8, 7, 6, 5, 4, 3, 2, 1]);
-    expect(geometry[0].height).toBeGreaterThan(geometry[7].height);
-    expect(geometry[0].label).toContain('Vermelho');
-    expect(geometry[7].label).toContain('Roxo');
+    expect(geometry.map((key) => key.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(geometry.map((key) => key.label)).toEqual([
+      'Tecla 1, Roxo',
+      'Tecla 2, Azul',
+      'Tecla 3, Turquesa',
+      'Tecla 4, Verde',
+      'Tecla 5, Amarelo',
+      'Tecla 6, Laranja',
+      'Tecla 7, Vermelho',
+      'Tecla 8, Vermelho escuro',
+    ]);
+    for (let index = 1; index < geometry.length; index++) {
+      expect(geometry[index - 1].height).toBeGreaterThan(
+        geometry[index].height,
+      );
+    }
   }
   await checkAlignment();
   if (testInfo.project.name === 'desktop') {

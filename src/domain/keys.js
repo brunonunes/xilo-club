@@ -27,10 +27,10 @@ export const KEYS = [
   },
 ];
 
-// Visual order is independent of MusicXML key numbers and audio pitches.
+// The physical bars run from low to high, left to right.
 export const KEY_LAYOUT = KEYS.map((key, index) => ({
   ...key,
   number: index + 1,
-})).reverse();
+}));
 export const keyColumn = (number) =>
   KEY_LAYOUT.findIndex((key) => key.number === number);
