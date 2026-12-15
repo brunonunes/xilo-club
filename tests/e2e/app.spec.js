@@ -58,6 +58,40 @@ test('catalog, search, guide, tempo and native playback work', async ({
   expect(errors).toEqual([]);
 });
 
+test('the logo and favicon match the physical key order', async ({ page }) => {
+  await page.goto('/');
+  const logo = page.locator('.brand-mark');
+  await expect(logo).toBeVisible();
+  const { logoUrl, faviconUrl, bars, keys } = await logo.evaluate(
+    async (image) => {
+      await image.decode();
+      const source = await fetch(image.src).then((response) => response.text());
+      const svg = new DOMParser().parseFromString(source, 'image/svg+xml');
+      return {
+        logoUrl: image.src,
+        faviconUrl: document.querySelector('link[rel="icon"]').href,
+        bars: [...svg.querySelectorAll('g rect')]
+          .sort(
+            (a, b) => Number(a.getAttribute('x')) - Number(b.getAttribute('x')),
+          )
+          .map((bar) => ({
+            color: bar.getAttribute('fill'),
+            height: Number(bar.getAttribute('height')),
+          })),
+        keys: [...document.querySelectorAll('.xylo-key')].map((key) =>
+          key.style.getPropertyValue('--key'),
+        ),
+      };
+    },
+  );
+  expect(logoUrl).toBe(faviconUrl);
+  expect(bars).toHaveLength(8);
+  expect(bars.map((bar) => bar.color)).toEqual(keys);
+  for (let index = 1; index < bars.length; index++) {
+    expect(bars[index - 1].height).toBeGreaterThan(bars[index].height);
+  }
+});
+
 test('saved songs remain readable and untrusted titles cannot inject markup', async ({
   page,
 }) => {

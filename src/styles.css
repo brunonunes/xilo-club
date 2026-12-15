@@ -82,35 +82,10 @@ p {
   letter-spacing: -0.7px;
 }
 .brand-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
   width: 51px;
   height: 51px;
   border-radius: 15px;
-  background: white;
   box-shadow: 0 2px 7px #00000006;
-  transform: rotate(-7deg);
-  flex-direction: row-reverse;
-}
-.brand-mark i {
-  width: 6px;
-  height: 23px;
-  border-radius: 6px;
-  background: #6943bf;
-}
-.brand-mark i:nth-child(2) {
-  height: 27px;
-  background: #18a5a4;
-}
-.brand-mark i:nth-child(3) {
-  height: 30px;
-  background: #e9bd30;
-}
-.brand-mark i:nth-child(4) {
-  height: 34px;
-  background: #e64350;
 }
 .brand-name {
   font-size: 24px;
@@ -731,9 +706,8 @@ xylo-keys:not([readonly]) .xylo-key:active {
   }
   .brand-mark {
     width: 45px;
-    height: 47px;
+    height: 45px;
     border-radius: 14px;
-    flex-direction: row-reverse;
   }
   .brand {
     gap: 11px;
